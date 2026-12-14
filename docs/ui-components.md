@@ -1,5 +1,7 @@
 # UI components
 
+Start with [the page style guide](page-style-guide.md) for layout and examples. Use [shared page patterns](../frontend/src/components/patterns) to combine these controls.
+
 Imported from the official shadcn New York v4 registry on 21 October 2026. All 61 UI entries available in that style are included, plus `hooks/use-mobile.ts`. This is the component set, not the separate example blocks or other design styles.
 
 The source and upstream licence live in `frontend/src/components/ui`. Import aliases point to this app. The form resolver is pinned to 5.2.2 because the latest resolver had a conflicting optional peer dependency during setup. Recharts is 3.8.0, as specified by this registry.

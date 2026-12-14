@@ -23,7 +23,9 @@ Press **Ctrl+C** to stop. Frontend changes reload automatically. Restart after c
 
 ## Working with AI
 
-Ask your assistant to read [AGENTS.md](AGENTS.md), then describe what you want to build.
+Describe who will use the page and what they need to do. [AGENTS.md](AGENTS.md) directs your assistant to the [page style guide](docs/page-style-guide.md) for layout, colours, accessibility and a worked example.
+
+Run the demo to explore the charts at `/`, the table at `/data` and the form and status badges at `/components`. [See the mobile layout](docs/images/mobile.png).
 
 ## Frontend structure
 
@@ -70,6 +72,7 @@ frontend/src/
   api/                  # Shared HTTP client and common response contracts
   app/                  # App shell, router and providers
   auth/                 # Entra config, token handling and permission helpers
+  components/patterns/  # Page headings, metrics, status badges and list panels
   components/ui/        # Full shadcn component source
   features/
     auth/components/    # Sign-in page and permission guard

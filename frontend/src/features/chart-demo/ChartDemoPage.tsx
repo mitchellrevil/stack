@@ -1,73 +1,55 @@
-import { useState } from "react";
+import { useNavigate, useSearch } from "@tanstack/react-router";
 import { ArrowDownToLine, CheckCheck, Inbox, TrendingUp } from "lucide-react";
+import { PageHeader, StatCard } from "@/components/patterns/Page";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { NativeSelect } from "@/components/ui/native-select";
 import { useCharts } from "./hooks/useCharts";
 import { ActivityCharts } from "./components/ActivityCharts";
+import { ActivityTable } from "./components/ActivityTable";
 import { ChannelChart } from "./components/ChannelChart";
-import { ComponentExamples } from "./components/ComponentExamples";
 
-export function ChartDemoPage() {
+export function ChartDemoPage({ showTable = false }: { showTable?: boolean }) {
   const charts = useCharts();
-  const [period, setPeriod] = useState("6");
+  const { months = 6 } = useSearch({ from: "__root__" });
+  const navigate = useNavigate();
+  const title = showTable ? "Sample data" : "Request activity";
 
   if (charts.isPending) {
-    return <p role="status">Loading the chart library…</p>;
+    return (
+      <>
+        <PageHeader title={title} />
+        <p role="status">Loading activity…</p>
+      </>
+    );
   }
-
   if (charts.isError) {
     return (
-      <div role="alert">
-        <p>We could not load the charts. {charts.error.message}</p>
-        <Button className="mt-4" onClick={() => void charts.refetch()}>
-          Try again
-        </Button>
-      </div>
+      <>
+        <PageHeader title={title} />
+        <div role="alert" className="rounded-lg border bg-card p-4">
+          <p>
+            We could not load the activity data. Check your connection and try
+            again.
+          </p>
+          <Button className="mt-4" onClick={() => void charts.refetch()}>
+            Try again
+          </Button>
+        </div>
+      </>
     );
   }
 
-  // Cards, charts and the export all use the same selected months.
-  const activity = charts.data.activity.slice(-Number(period));
-  const totalRequests = activity.reduce(
-    (total, month) => total + month.requests,
-    0,
-  );
-  const totalCompleted = activity.reduce(
-    (total, month) => total + month.completed,
-    0,
-  );
-  const completionRate = totalRequests
-    ? Math.round((totalCompleted / totalRequests) * 100)
-    : 0;
-
-  const metrics = [
-    {
-      title: "Total requests",
-      value: totalRequests.toLocaleString("en-GB"),
-      icon: Inbox,
-    },
-    {
-      title: "Completed",
-      value: totalCompleted.toLocaleString("en-GB"),
-      icon: CheckCheck,
-    },
-    {
-      title: "Completion rate",
-      value: `${completionRate}%`,
-      icon: TrendingUp,
-    },
-  ];
+  // The table, metrics, charts and export all use the same selected months.
+  const activity = charts.data.activity.slice(-months);
+  const requests = activity.reduce((sum, row) => sum + row.requests, 0);
+  const completed = activity.reduce((sum, row) => sum + row.completed, 0);
+  const rate = requests ? Math.round((completed / requests) * 100) : 0;
 
   function downloadData() {
-    // These values come from our typed chart contract; no user text is exported.
     const csv = [
       "Month,Requests,Completed",
-      ...activity.map(
-        (month) => `${month.month},${month.requests},${month.completed}`,
-      ),
+      ...activity.map((row) => `${row.month},${row.requests},${row.completed}`),
     ].join("\n");
-
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
     const link = document.createElement("a");
     link.href = url;
@@ -77,86 +59,67 @@ export function ChartDemoPage() {
   }
 
   return (
-    <main>
-      <Tabs defaultValue="charts">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <TabsList>
-            <TabsTrigger value="charts">Charts</TabsTrigger>
-            <TabsTrigger value="components">Components</TabsTrigger>
-            <TabsTrigger value="data">Sample data</TabsTrigger>
-          </TabsList>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button variant="outline" onClick={downloadData}>
-              <ArrowDownToLine size={16} /> Export sample data
+    <>
+      <PageHeader
+        title={title}
+        description={
+          showTable
+            ? "Monthly figures behind the activity charts."
+            : "Requests received and completed in the sample dataset."
+        }
+        actions={
+          <>
+            <NativeSelect
+              aria-label="Period"
+              className="bg-card"
+              value={months}
+              onChange={(event) =>
+                void navigate({
+                  to: showTable ? "/data" : "/",
+                  search: { months: Number(event.target.value) },
+                })
+              }
+            >
+              <option value="6">Last 6 months</option>
+              <option value="3">Last 3 months</option>
+            </NativeSelect>
+            <Button disabled={activity.length === 0} onClick={downloadData}>
+              <ArrowDownToLine /> Export CSV
             </Button>
-            <label className="flex items-center gap-3 text-xs text-muted-foreground">
-              Period
-              <select
-                aria-label="Period"
-                className="rounded-lg border bg-card px-3 py-2 text-sm text-foreground"
-                value={period}
-                onChange={(event) => setPeriod(event.target.value)}
-              >
-                <option value="6">Last 6 months</option>
-                <option value="3">Last 3 months</option>
-              </select>
-            </label>
+          </>
+        }
+      />
+      {activity.length === 0 ? (
+        <p role="status" className="rounded-lg border bg-card p-4">
+          No activity for this period. Try a different period.
+        </p>
+      ) : showTable ? (
+        <ActivityTable activity={activity} />
+      ) : (
+        <>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <StatCard
+              label="Total requests"
+              value={requests.toLocaleString("en-GB")}
+              icon={Inbox}
+            />
+            <StatCard
+              label="Completed"
+              value={completed.toLocaleString("en-GB")}
+              icon={CheckCheck}
+            />
+            <StatCard
+              label="Completion rate"
+              value={`${rate}%`}
+              icon={TrendingUp}
+            />
           </div>
-        </div>
-        <TabsContent value="charts" className="space-y-5">
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {metrics.map((metric) => (
-              <Card key={metric.title} className="shadow-none">
-                <CardContent className="p-5">
-                  <div className="mb-4 flex items-center justify-between text-sm text-muted-foreground">
-                    {metric.title}
-                    <metric.icon size={17} />
-                  </div>
-                  <p className="tabular-nums text-3xl font-semibold tracking-tight">
-                    {metric.value}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
             <ActivityCharts activity={activity} />
             <ChannelChart channels={charts.data.channels} />
           </div>
-        </TabsContent>
-        <TabsContent value="components">
-          <ComponentExamples />
-        </TabsContent>
-        <TabsContent value="data">
-          <div className="overflow-auto rounded-xl border bg-card p-6">
-            <table
-              aria-label="Sample activity"
-              className="w-full text-left text-sm"
-            >
-              <thead>
-                <tr className="border-b">
-                  {["Month", "Requests", "Completed"].map((label) => (
-                    <th className="py-3" key={label} scope="col">
-                      {label}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {activity.map((month) => (
-                  <tr key={month.month} className="border-b last:border-0">
-                    <th scope="row" className="py-3 font-normal">
-                      {month.month}
-                    </th>
-                    <td>{month.requests}</td>
-                    <td>{month.completed}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </TabsContent>
-      </Tabs>
-    </main>
+        </>
+      )}
+    </>
   );
 }

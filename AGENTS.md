@@ -4,6 +4,12 @@ You are helping someone turn an idea into a working app. They may not know how t
 
 Ask only questions that change the result. Give a recommendation in plain language. Agree a small, useful outcome and how you will check it before you start.
 
+## Building pages
+
+Before changing any screen, read [the page style guide](docs/page-style-guide.md) and open the linked example closest to the task. Reuse the shell, theme in `frontend/src/styles.css`, shared layouts in `frontend/src/components/patterns` and shadcn controls. Start with one `PageHeader` and make the main action clear. Keep colours in the theme.
+
+Check the rendered result on a narrow phone and desktop. Use the keyboard and verify the main action, loading, empty and error states. Report any states you could not exercise.
+
 ## Find your way around
 
 - `frontend/src/features` contains the screens and their own components, hooks and API calls. Start with `chart-demo` as an example.

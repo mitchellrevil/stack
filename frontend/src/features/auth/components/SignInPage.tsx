@@ -1,4 +1,6 @@
+import { PageHeader } from "@/components/patterns/Page";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export function SignInPage({
   onSignIn,
@@ -8,18 +10,19 @@ export function SignInPage({
   error?: string;
 }) {
   return (
-    <main className="mx-auto max-w-lg px-6 py-24">
-      <p className="eyebrow">STACK / SIGN IN</p>
-      <h1 className="mt-4 text-3xl font-semibold">Your workspace is ready.</h1>
-      <p className="my-6 text-muted-foreground">
-        Sign in with your work account to continue.
-      </p>
-      {error && (
-        <p role="alert" className="mb-6 text-destructive">
-          {error}
-        </p>
-      )}
-      <Button onClick={onSignIn}>Sign in with Microsoft</Button>
+    <main className="grid min-h-dvh place-items-center p-4">
+      <Card className="w-full max-w-md gap-4 p-6 shadow-none">
+        <PageHeader
+          title="Sign in to Stack"
+          description="Use your work account to continue."
+        />
+        {error && (
+          <p role="alert" className="text-destructive">
+            {error}
+          </p>
+        )}
+        <Button onClick={onSignIn}>Sign in with Microsoft</Button>
+      </Card>
     </main>
   );
 }

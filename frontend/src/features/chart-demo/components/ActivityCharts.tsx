@@ -15,7 +15,8 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart";
-import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card } from "@/components/ui/card";
 import type { ChartSummary } from "../api/charts";
 
 const activityChartConfig = {
@@ -29,12 +30,19 @@ export function ActivityCharts({
   activity: ChartSummary["activity"];
 }) {
   return (
-    <>
-      <Card className="min-w-0 shadow-none lg:col-span-2">
-        <CardContent>
+    <Card className="min-w-0 gap-4 p-5 shadow-none">
+      <Tabs defaultValue="trend" className="gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2>Monthly activity</h2>
+          <TabsList aria-label="Chart type">
+            <TabsTrigger value="trend">Trend</TabsTrigger>
+            <TabsTrigger value="bars">Comparison</TabsTrigger>
+          </TabsList>
+        </div>
+        <TabsContent value="trend">
           <ChartContainer
             config={activityChartConfig}
-            className="h-[280px] w-full"
+            className="aspect-auto h-[280px] w-full"
             aria-label="Monthly requests and completed requests"
           >
             <AreaChart
@@ -84,27 +92,16 @@ export function ActivityCharts({
               />
             </AreaChart>
           </ChartContainer>
-          <div className="mt-5 flex gap-5 text-xs text-muted-foreground">
-            <span className="flex items-center gap-2">
-              <i className="size-2 rounded-full bg-primary" />
-              Requests
-            </span>
-            <span className="flex items-center gap-2">
-              <i className="size-2 rounded-full bg-[var(--chart-2)]" />
-              Completed
-            </span>
-          </div>
-        </CardContent>
-      </Card>
-      <Card className="min-w-0 shadow-none">
-        <CardContent>
+        </TabsContent>
+        <TabsContent value="bars">
           <ChartContainer
             config={activityChartConfig}
-            className="h-[240px] w-full"
+            className="aspect-auto h-[280px] w-full"
             aria-label="Monthly request comparison"
           >
             <BarChart accessibilityLayer data={activity}>
               <CartesianGrid vertical={false} />
+              <YAxis tickLine={false} axisLine={false} width={35} />
               <XAxis
                 dataKey="month"
                 tickLine={false}
@@ -126,8 +123,18 @@ export function ActivityCharts({
               />
             </BarChart>
           </ChartContainer>
-        </CardContent>
-      </Card>
-    </>
+        </TabsContent>
+      </Tabs>
+      <div className="flex flex-wrap gap-5 text-xs text-muted-foreground">
+        <span className="flex items-center gap-2">
+          <i className="w-4 border-t-2 border-chart-1" />
+          Requests
+        </span>
+        <span className="flex items-center gap-2">
+          <i className="w-4 border-t-2 border-dashed border-chart-2" />
+          Completed
+        </span>
+      </div>
+    </Card>
   );
 }
