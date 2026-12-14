@@ -13,7 +13,7 @@ export function ChannelChart({
   channels: ChartSummary["channels"];
 }) {
   return (
-    <Card className="min-w-0 gap-3 p-5 shadow-none">
+    <Card className="dashboard-panel min-w-0 gap-3">
       <h2>Request channels</h2>
       {channels.length === 0 ? (
         <p role="status">No channel data available.</p>

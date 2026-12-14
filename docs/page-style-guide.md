@@ -53,23 +53,45 @@ export function DraftPage({
 }
 ```
 
+## Choose the portal style
+
+Open **Components** and use **Style** to compare the two palettes. The choice applies across the demo until you reload. The default is School Portal blue. To start a new app with the neutral Employee Portal palette, set `data-theme="employee"` on the `html` element in `frontend/index.html`. Set the theme once for the whole app so menus and sheets use it too.
+
+- **Employee Portal** supplies the warm background, compact controls, 28px page heading, scrolling list layout and motion. The neutral palette uses near-black actions, grey selection and monochrome charts.
+- **School Portal** adds blue actions, a navy hover, a tinted active link with a left edge, coloured series and labelled status tones. Keep status words visible in both styles.
+- **Dashboards** use `dashboard-grid` and a `Card` with `dashboard-panel` for related summaries. The Employee Portal home layout uses 24px padding, 24px corners and a soft shadow, reducing to 20px on phones. Keep tables, forms and working panels compact.
+
+[Compare the neutral controls](images/employee.png) with [the blue controls](images/components.png).
+
+## Reuse the controls
+
+Open the [component catalogue](../frontend/src/features/chart-demo/components/ComponentCatalogue.tsx) to see how search, paging and copying work together. Search by name in the running example and copy the import path. Keep the catalogue names in sync when adding or removing a shared control.
+
+| Need                 | Use                                                                                                                                                                     |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Short set of options | `NativeSelect` or `Select` with a visible label.                                                                                                                        |
+| Searchable choices   | `ChoiceCombobox` with stable values and readable labels.                                                                                                                |
+| Filtered results     | `ListPanel` with `ListFilters` in the toolbar, `ListEmptyState` for no matches and `ListPagination` in the footer. Return to page one when search or page size changes. |
+| Reload or copy       | `RefreshButton` with a query refetch callback, or `CopyValue` next to the visible value.                                                                                |
+| Secondary detail     | `Sheet` with a title, Escape to close and focus returned to the trigger.                                                                                                |
+
 ## Visual rules
 
 Use the semantic utilities in `styles.css`. Change colours there when adapting Stack to a new brand. Keep hex values and one-off shadows out of feature code.
 
-| Element           | Default                                                                                                                                                                               |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Canvas and panels | Warm `bg-background`, white `bg-card`, `border`, `rounded-lg` (8px) and `shadow-none`. Use `border-input` for fields.                                                                 |
-| Type              | System font, 14px body, 26px page heading, 17px section heading, 13px table cells and 12px supporting labels. Use sentence case and British English.                                  |
-| Spacing           | Work in 4px steps. Use `gap-2` for controls, `gap-4` between panels, `p-4` or `p-5` inside. Avoid fixed content widths.                                                               |
-| Actions           | Blue default `Button` with navy hover. Use `outline` for an alternative, `ghost` for quiet utilities and `destructive` for irreversible actions. Confirm deletion with `AlertDialog`. |
-| Icons             | Use Lucide at 16–20px. Hide decorative icons from assistive technology. Name icon-only buttons and give them a visible tooltip or title.                                              |
-| Status            | Use `StatusBadge` with a plain label. Use `neutral` for drafts, `info` for work in progress, `success` for completed work, `warning` when action is due and `danger` for failures.    |
-| Movement          | Keep hover and focus changes short. Honour reduced motion. Keep focus visible, including inside scrollable panels.                                                                    |
+| Element           | Default                                                                                                                                                                                              |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Canvas and panels | Warm `bg-background`, white `bg-card`, `border`, `rounded-lg` (8px) and `shadow-none`. Use `border-input` for fields.                                                                                |
+| Type              | System font, 14px body, 28px page heading, 17px section heading, 13px table cells and 12px supporting labels. Use sentence case and British English.                                                 |
+| Spacing           | Work in 4px steps. Use `gap-2` for controls, `gap-4` between panels, `p-4` or `p-5` inside. Avoid fixed content widths.                                                                              |
+| Actions           | Use the theme’s primary `Button` for the main action. Use `outline` for an alternative, `ghost` for quiet utilities and `destructive` for irreversible actions. Confirm deletion with `AlertDialog`. |
+| Icons             | Use Lucide at 16–20px. Hide decorative icons from assistive technology. Name icon-only buttons and give them a visible tooltip or title.                                                             |
+| Status            | Use `StatusBadge` with a plain label. Use `neutral` for drafts, `info` for work in progress, `success` for completed work, `warning` when action is due and `danger` for failures.                   |
+| Movement          | Keep hover and focus changes short. Honour reduced motion. Keep focus visible, including inside scrollable panels.                                                                                   |
 
 ## Patterns that hold up with real data
 
-- **Lists** — Use [ListPanel](../frontend/src/components/patterns/ListPanel.tsx) with a meaningful `label`. Put search and filters in `toolbar`, shadcn `Table` inside and a count or pagination in `footer`. The table owns scrolling and sticky headings. Right-align numbers with `tabular-nums`. Make the record name a real link. Provide a clear way to reset filters.
+- **Lists** — Use [ListPanel](../frontend/src/components/patterns/ListPanel.tsx) with a meaningful `label`. Put search and filters in `toolbar`, shadcn `Table` inside and a count or pagination in `footer`. The results area scrolls beneath sticky column headings. Right-align numbers with `tabular-nums`. Make the record name a real link. Provide a clear way to reset filters.
 - **Forms** — Keep a long form within `max-w-3xl`. Use a visible `Label` linked to each field and connect hints and errors with `aria-describedby`. Mark invalid fields, retain entered values and focus the first error or a linked error summary. Disable repeat submissions while saving. Announce success only once saving succeeds.
 - **Charts** — Use `StatCard` for meaningful totals and `ChartContainer` with `var(--chart-1)` through `var(--chart-5)`. Give series names and distinguish similar lines by shape or dashes. Offer the values in a table. Derive filtered totals, rows and exports from the same data. Label any measure that ignores the filter.
 - **States** — Keep the heading visible. Announce loading with `role="status"`. Explain an empty result and offer the next step. Use `role="alert"` for a failure and offer a retry where safe. Explain access problems without exposing raw server responses. Enforce access in the API.

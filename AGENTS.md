@@ -6,7 +6,7 @@ Ask only questions that change the result. Give a recommendation in plain langua
 
 ## Building pages
 
-Before changing any screen, read [the page style guide](docs/page-style-guide.md) and open the linked example closest to the task. Reuse the shell, theme in `frontend/src/styles.css`, shared layouts in `frontend/src/components/patterns` and shadcn controls. Start with one `PageHeader` and make the main action clear. Keep colours in the theme.
+Before changing any screen, read [the page style guide](docs/page-style-guide.md) and open the linked example closest to the task. Reuse the shell, theme in `frontend/src/styles.css`, shared layouts in `frontend/src/components/patterns` and shadcn controls. Start with one `PageHeader` and make the main action clear. Keep colours in the theme. Use the compact Employee Portal controls and list patterns. Reserve the larger dashboard panels for summaries. Check the Components page before creating a new control.
 
 Check the rendered result on a narrow phone and desktop. Use the keyboard and verify the main action, loading, empty and error states. Report any states you could not exercise.
 

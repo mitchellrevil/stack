@@ -4,6 +4,9 @@ import { PageHeader, StatusBadge } from "@/components/patterns/Page";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { NativeSelect } from "@/components/ui/native-select";
+import { Textarea } from "@/components/ui/textarea";
+import { ComponentCatalogue } from "./ComponentCatalogue";
 import { Label } from "@/components/ui/label";
 
 export function ComponentExamples() {
@@ -13,7 +16,22 @@ export function ComponentExamples() {
     <>
       <PageHeader
         title="Components"
-        description="Try the form controls and see how different states are shown."
+        description="Compare styles and find the controls available in Stack."
+        actions={
+          <>
+            <Label htmlFor="style-preview">Style</Label>
+            <NativeSelect
+              id="style-preview"
+              defaultValue={document.documentElement.dataset.theme ?? "school"}
+              onChange={(event) => {
+                document.documentElement.dataset.theme = event.target.value;
+              }}
+            >
+              <option value="school">School Portal</option>
+              <option value="employee">Employee Portal</option>
+            </NativeSelect>
+          </>
+        }
       />
       <div className="grid items-start gap-4 md:grid-cols-2">
         <Card className="gap-4 p-5 shadow-none">
@@ -38,6 +56,10 @@ export function ComponentExamples() {
               <p className="text-sm text-muted-foreground" id="example-hint">
                 Changes only last while this page is open.
               </p>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="example-notes">Notes (optional)</Label>
+              <Textarea id="example-notes" onChange={() => setSaved(false)} />
             </div>
             <div className="flex flex-wrap gap-2">
               <Button type="submit">
@@ -67,6 +89,7 @@ export function ComponentExamples() {
           </div>
         </Card>
       </div>
+      <ComponentCatalogue />
     </>
   );
 }

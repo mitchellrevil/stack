@@ -4,6 +4,8 @@ Start with [the page style guide](page-style-guide.md) for layout and examples. 
 
 Imported from the official shadcn New York v4 registry on 21 October 2026. All 61 UI entries available in that style are included, plus `hooks/use-mobile.ts`. This is the component set, not the separate example blocks or other design styles.
 
+The 61 controls match the Employee Portal set. Preserve the local changes to `button`, `card`, `input`, `textarea`, `select`, `native-select`, `combobox` and `sheet` during registry updates. They supply the compact sizing, white field surfaces, focus treatment and motion. The [catalogue](../frontend/src/features/chart-demo/components/ComponentCatalogue.tsx) lists their import paths.
+
 The source and upstream licence live in `frontend/src/components/ui`. Import aliases point to this app. The form resolver is pinned to 5.2.2 because the latest resolver had a conflicting optional peer dependency during setup. Recharts is 3.8.0, as specified by this registry.
 
 The application build type-checks every component. ESLint and Prettier leave the imported component source and mobile hook in their upstream style.

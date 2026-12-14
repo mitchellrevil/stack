@@ -30,7 +30,7 @@ export function ActivityCharts({
   activity: ChartSummary["activity"];
 }) {
   return (
-    <Card className="min-w-0 gap-4 p-5 shadow-none">
+    <Card className="dashboard-panel min-w-0 gap-4">
       <Tabs defaultValue="trend" className="gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2>Monthly activity</h2>

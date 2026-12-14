@@ -1,3 +1,4 @@
+import { RefreshButton } from "@/components/patterns/RefreshButton";
 import { ListPanel } from "@/components/patterns/ListPanel";
 import {
   Table,
@@ -11,13 +12,22 @@ import type { ChartSummary } from "../api/charts";
 
 export function ActivityTable({
   activity,
+  onRefresh,
 }: {
+  onRefresh: () => Promise<unknown>;
   activity: ChartSummary["activity"];
 }) {
   return (
     <ListPanel
       label="Sample activity"
-      toolbar={<h2>Monthly activity</h2>}
+      toolbar={
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2>Monthly activity</h2>
+          <RefreshButton onRefresh={onRefresh} variant="outline">
+            Refresh
+          </RefreshButton>
+        </div>
+      }
       footer={<span role="status">{activity.length} months shown</span>}
     >
       <Table aria-label="Sample activity" className="tabular-nums">

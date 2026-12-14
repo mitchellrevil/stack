@@ -111,28 +111,120 @@
   }
 }
 
-/* Adjust the shared controls by slot so the imported shadcn files stay intact. */
+/* Use the neutral Employee palette on the root element when the app calls for it. */
+:root[data-theme="employee"] {
+  --primary: oklch(0.21 0.006 285.885);
+  --primary-hover: var(--foreground);
+  --accent: var(--muted);
+  --destructive: #b42318;
+  --chart-2: #71717a;
+  --chart-3: #a1a1aa;
+  --chart-4: #52525b;
+  --chart-5: #d4d4d8;
+  --radius-md: 0.5rem;
+}
+:root[data-theme="employee"] .shell-link[aria-current="page"] {
+  border-color: transparent;
+  border-radius: var(--radius-md);
+}
 [data-slot="button"][data-variant="default"]:hover {
   background: var(--primary-hover);
 }
-.list-panel [data-slot="table-container"] {
-  max-height: 65dvh;
+
+/* The larger home panels group summaries. Keep working tables and forms compact. */
+.dashboard-grid {
+  display: grid;
+  gap: 24px;
 }
-.list-panel th,
-.list-panel td {
+.dashboard-panel {
+  padding: 24px;
+  border: 1px solid rgb(0 0 0 / 4%);
+  border-radius: 24px;
+  box-shadow:
+    0 2px 5px rgb(20 30 50 / 3%),
+    0 12px 32px -16px rgb(20 30 50 / 12%);
+}
+@media (max-width: 767px) {
+  .dashboard-grid {
+    gap: 20px;
+  }
+  .dashboard-panel {
+    padding: 20px;
+    border-radius: 20px;
+  }
+}
+.list-panel {
+  display: flex;
+  min-width: 0;
+  max-height: max(20rem, 65dvh);
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+}
+.list-toolbar {
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
   padding: 0.625rem 0.75rem;
+}
+.list-footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  padding: 0.625rem 0.75rem;
+}
+.list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.list-filters [role="combobox"] {
+  height: 2.25rem;
+}
+.list-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.list-content > :not([data-slot="empty"]) {
+  flex-shrink: 0;
+}
+.list-content [data-slot="table-container"] {
+  overflow: visible;
+}
+.list-content table {
   font-size: 13px;
 }
-.list-panel thead th {
+.list-content th {
   position: sticky;
   top: 0;
   z-index: 1;
   height: 2.25rem;
-  padding-block: 0.375rem;
+  padding: 0.375rem 0.75rem;
   background: var(--card);
+}
+.list-content td {
+  padding: 0.375rem 0.75rem;
+}
+.list-content td [data-slot="button"] {
+  height: 1.75rem;
+}
+
+.list-content th[scope="row"] {
+  position: static;
+  background: inherit;
+}
+.list-content thead th {
   color: var(--muted-foreground);
   font-size: 12px;
-  font-weight: 600;
+}
+.list-content:focus-visible {
+  outline-offset: -2px;
 }
 
 /* Keep the ink darker than the tint, especially for amber and green. */
@@ -159,11 +251,157 @@
   --ink: var(--destructive);
 }
 
+/* One motion scale for controls, navigation and content. */
+:root {
+  --motion-hover: 100ms;
+  --motion-fast: 150ms;
+  --motion-close: 150ms;
+  --motion-panel: 250ms;
+  --motion-page: 350ms;
+  --motion-normal: 250ms;
+  --motion-enter: 350ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes icon-arrive {
+  from {
+    transform: scale(0.75) rotate(-12deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+.icon-swap {
+  display: inline-flex;
+  animation: icon-arrive var(--motion-normal) var(--motion-ease);
+}
+:is(
+  [data-slot="button"],
+  [data-slot="input"],
+  [data-slot="textarea"],
+  [data-slot="combobox-control"],
+  [data-slot="checkbox"],
+  [data-slot="radio-group-item"],
+  [data-slot="switch"],
+  [data-slot="toggle"],
+  [data-slot="tabs-trigger"],
+  [data-slot="select-trigger"],
+  [data-slot="slider-thumb"],
+  [data-slot="dropdown-menu-item"],
+  [data-slot="context-menu-item"],
+  [data-slot="combobox-item"],
+  [data-slot="select-item"]
+) {
+  transition-property:
+    background-color, border-color, color, box-shadow, opacity, scale;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+:is(
+    [data-slot="button"],
+    [data-slot="toggle"],
+    [data-slot="checkbox"],
+    [data-slot="radio-group-item"],
+    [data-slot="tabs-trigger"]
+  ):active:not(:disabled) {
+  scale: 0.97;
+}
+:is(
+    [data-slot="button"],
+    [data-slot="combobox-trigger"],
+    [data-slot="select-trigger"]
+  )
+  > svg,
+nav a > svg {
+  transition:
+    transform var(--motion-normal) var(--motion-ease),
+    opacity var(--motion-fast) ease;
+}
+[data-slot="combobox-trigger"][aria-expanded="true"] > svg,
+[data-slot="select-trigger"][data-state="open"] > svg {
+  transform: rotate(180deg);
+}
+[data-slot="radio-group-indicator"],
+[data-slot="combobox-item-indicator"],
+[data-slot="avatar-image"] {
+  animation: icon-arrive var(--motion-normal) var(--motion-ease);
+}
+[data-slot="switch-thumb"] {
+  transition:
+    transform var(--motion-normal) var(--motion-ease),
+    translate var(--motion-normal) var(--motion-ease);
+}
+[data-slot="combobox-control"]:has(input:focus) {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(24 24 27 / 10%);
+}
+[data-slot="combobox-control"] input {
+  font-size: inherit;
+}
+[data-slot="combobox-control"]:has(input:disabled) {
+  opacity: 0.5;
+}
+[data-slot="combobox-control"] input:focus-visible {
+  outline: none;
+}
+[data-slot="combobox-item"] {
+  min-height: 2.25rem;
+}
+[data-slot="combobox-item"][data-selected] {
+  font-weight: 600;
+  background: var(--muted);
+}
+:is(
+  [data-slot="dialog-content"],
+  [data-slot="alert-dialog-content"],
+  [data-slot="popover-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="select-content"]
+) {
+  animation-duration: var(--motion-normal);
+  animation-timing-function: var(--motion-ease);
+}
+nav a,
+nav button,
+tbody tr {
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-slot="button"]:hover:not(:disabled) > svg {
+    transform: translateY(-1px);
+  }
+  nav a:hover > svg {
+    transform: translateX(2px);
+  }
+}
+
+/* Keep feedback brief and respect the operating system's motion preference. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+  :is(
+    [data-slot="button"],
+    [data-slot="toggle"],
+    [data-slot="checkbox"],
+    [data-slot="radio-group-item"],
+    [data-slot="tabs-trigger"]
+  ):active {
+    scale: none;
+  }
+}
+
+[data-slot="button"]:hover {
+  transition-duration: var(--motion-hover);
+}
+[data-slot="button"]:active:not(:disabled) {
+  transition-duration: var(--motion-fast);
 }

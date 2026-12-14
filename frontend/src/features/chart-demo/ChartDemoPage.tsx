@@ -94,10 +94,10 @@ export function ChartDemoPage({ showTable = false }: { showTable?: boolean }) {
           No activity for this period. Try a different period.
         </p>
       ) : showTable ? (
-        <ActivityTable activity={activity} />
+        <ActivityTable activity={activity} onRefresh={() => charts.refetch()} />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="dashboard-grid sm:grid-cols-3">
             <StatCard
               label="Total requests"
               value={requests.toLocaleString("en-GB")}
@@ -114,7 +114,7 @@ export function ChartDemoPage({ showTable = false }: { showTable?: boolean }) {
               icon={TrendingUp}
             />
           </div>
-          <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
+          <div className="dashboard-grid xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
             <ActivityCharts activity={activity} />
             <ChannelChart channels={charts.data.channels} />
           </div>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { PageHeading } from "./PageHeading";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
@@ -16,7 +17,7 @@ export function PageHeader({
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
       <div className="min-w-0">
-        <h1>{title}</h1>
+        <PageHeading>{title}</PageHeading>
         {description && (
           <p className="mt-1 max-w-prose text-muted-foreground">
             {description}
@@ -40,7 +41,7 @@ export function StatCard({
   icon: LucideIcon;
 }) {
   return (
-    <Card className="flex-row items-center justify-between gap-3 p-4 shadow-none">
+    <Card className="dashboard-panel flex-row items-center justify-between">
       <div>
         <p className="text-sm text-muted-foreground">{label}</p>
         <p className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">

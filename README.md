@@ -25,7 +25,7 @@ Press **Ctrl+C** to stop. Frontend changes reload automatically. Restart after c
 
 Describe who will use the page and what they need to do. [AGENTS.md](AGENTS.md) directs your assistant to the [page style guide](docs/page-style-guide.md) for layout, colours, accessibility and a worked example.
 
-Run the demo to explore the charts at `/`, the table at `/data` and the form and status badges at `/components`. [See the mobile layout](docs/images/mobile.png).
+Run the demo to explore the charts at `/`, the table at `/data` and the searchable UI library at `/components`. Use **Style** there to compare Employee Portal and School Portal. [See the mobile layout](docs/images/mobile.png).
 
 ## Frontend structure
 
