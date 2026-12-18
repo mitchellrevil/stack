@@ -5,16 +5,18 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "bun": ">=1.4.5"
   },
   "scripts": {
-    "setup": "node scripts/project.mjs setup",
-    "dev": "node scripts/project.mjs dev",
-    "check": "node scripts/project.mjs check",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "setup": "bun scripts/project.mjs setup",
+    "dev": "bun scripts/project.mjs dev",
+    "check": "bun scripts/project.mjs check",
+    "format": "bun scripts/project.mjs format",
+    "format:check": "bun scripts/project.mjs format:check",
+    "lint": "bun scripts/project.mjs lint",
+    "test": "bun scripts/project.mjs test",
+    "typecheck": "bun run --cwd frontend typecheck",
+    "build": "bun run --cwd frontend build"
   },
-  "devDependencies": {
-    "prettier": "^3.8.0"
-  }
+  "packageManager": "bun@1.4.5"
 }

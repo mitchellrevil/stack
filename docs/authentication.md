@@ -46,6 +46,6 @@ The public `/v1/auth/config` route is needed before login. `/v1/health` is a pub
 
 Check a real tenant login against your app registration and consent settings.
 
-For deployment, serve the frontend and `/v1` API under the same HTTPS origin, or configure a reverse proxy to route `/v1` to FastAPI. Vite's development proxy is not part of the production build. Keep `.env` out of source control and set the values in your hosting environment.
+For deployment, serve the frontend and `/v1` API under the same HTTPS origin, or configure a reverse proxy to route `/v1` to FastAPI. Bun's development proxy is not part of the production build. Keep `.env` out of source control and set the values in your hosting environment.
 
 References: [MSAL React setup](https://learn.microsoft.com/en-us/entra/msal/javascript/react/getting-started), [Microsoft access tokens](https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens), [PyJWT validation](https://pyjwt.readthedocs.io/en/stable/usage.html).

@@ -13,7 +13,7 @@ import { acquireApiToken } from "@/auth/entra";
 import { AuthContext } from "@/auth/context";
 import { SignInPage } from "@/features/auth/components/SignInPage";
 
-const demoApi = createApiClient(async () => null);
+const demoApi = createApiClient(() => Promise.resolve(null));
 
 export function AuthProvider({
   config,
@@ -94,7 +94,10 @@ function EntraSession({
   if (!accountId || currentUserQuery.isError) {
     return (
       <SignInPage
-        onSignIn={signIn}
+        onSignIn={() => {
+          // signIn catches failures and displays them on this page.
+          void signIn();
+        }}
         error={signInError || currentUserQuery.error?.message}
       />
     );

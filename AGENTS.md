@@ -34,7 +34,7 @@ The demo uses made-up data. Replace it with real API data when the feature needs
 
 ## Check and explain the result
 
-Run `npm run setup` once, `npm run dev` to start, and `npm run check` before handing work back. This scaffold does not include tests. Keep validation to linting, formatting, builds and manual checks unless asked to add tests.
+Run `bun run setup` once, `bun run dev` to start, and `bun run check` before handing work back. Use Bun tests in `frontend/tests` and Python unittest in `backend/tests`. Run existing tests with the other checks; add tests when feature work needs them.
 
 Explain what changed, what you tested and what remains in normal language. If a command fails, investigate it; do not tell the user it passed. Update setup instructions when they change.
 

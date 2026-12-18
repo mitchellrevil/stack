@@ -3,7 +3,7 @@ import { createApiClient } from "@/api/client";
 import { authConfigSchema } from "@/api/contracts";
 
 export function loadAuthConfig() {
-  return createApiClient(async () => null).get(
+  return createApiClient(() => Promise.resolve(null)).get(
     "/auth/config",
     authConfigSchema,
   );
