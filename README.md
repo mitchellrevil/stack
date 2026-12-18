@@ -6,16 +6,16 @@
 
 ## Setup
 
-Install [Git](https://git-scm.com/downloads), [Node.js 22.12+](https://nodejs.org/) and [Python 3.11+](https://www.python.org/downloads/). On Windows, select **Add Python to PATH** and reopen your terminal.
+Install [Git](https://git-scm.com/downloads), [Bun 1.4.5+](https://bun.sh/) and [Python 3.11+](https://www.python.org/downloads/). On Windows, select **Add Python to PATH** and reopen your terminal.
 
 ```sh
 git clone https://github.com/mitchellrevil/stack.git my-app
 cd my-app
-npm run setup
-npm run dev
+bun run setup
+bun run dev
 ```
 
-Open **http://localhost:5173**. API docs: **http://127.0.0.1:8000/docs**.
+Open **http://localhost:5173**. API docs: **http://127.0.0.1:8000/docs**. If port 8000 is busy, set `STACK_API_PORT` before starting development. The API and frontend proxy use the same port setting.
 
 Setup installs packages, creates `backend/.venv` and copies the example settings to `backend/.env` if it does not exist.
 
@@ -36,7 +36,6 @@ Each feature keeps its page, components, API calls and hooks together. Shared co
 | Package                                                                                                           | Purpose                                                     |
 | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | React and TypeScript                                                                                              | Components and checked types.                               |
-| Vite                                                                                                              | Development server and production builds.                   |
 | TanStack Router                                                                                                   | Typed routes.                                               |
 | TanStack Query                                                                                                    | API loading, errors and caching.                            |
 | shadcn/ui, Radix and Base UI                                                                                      | Editable UI components with built-in interaction behaviour. |
@@ -46,7 +45,8 @@ Each feature keeps its page, components, API calls and hooks together. Shared co
 | MSAL                                                                                                              | Entra sign-in and token renewal.                            |
 | React Hook Form and resolvers                                                                                     | Forms and schema validation.                                |
 | Day Picker, date-fns, Embla, cmdk, Vaul, input-otp, react-resizable-panels, Sonner, next-themes and @shadcn/react | Dependencies of the included shadcn components.             |
-| ESLint, Prettier and TypeScript                                                                                   | Linting, formatting and type checks.                        |
+| Bun                                                                                                               | Development server, builds, type checks and formatting.     |
+| Bun lint                                                                                                          | JavaScript, TypeScript and React linting.                   |
 
 The chart samples use made-up data. No database is needed.
 
@@ -101,10 +101,16 @@ See [the architecture notes](docs/architecture.md) for adding a feature, API rou
 ## Checks
 
 ```sh
-npm run check
-npm run format:check
+bun run check
+bun run format:check
 ```
 
-Runs frontend linting, type checking and a production build, plus Python linting and formatting checks. Tests are not included.
+`bun run check` runs linting, type checks, the production build, both test suites and formatting checks. Run `bun run lint`, `bun run test`, `bun run typecheck`, `bun run build` or `bun run format:check` separately to narrow down failures.
 
-Use `npm run format` to format application files. Imported shadcn components keep their upstream formatting.
+Setup installs Bun 1.4.5-canary.20261218.1 inside the frontend for built-in linting, testing, type checks, builds and development. The executable reports 1.5.0-canary.1 (9749a871a). Your global Bun installation stays unchanged. Use the project scripts so the pinned binary runs. Python uses Ruff and the standard library's unittest runner.
+
+Use `bun run format` to format application files and Python code. Imported shadcn components keep their upstream formatting.
+
+CI splits the Bun tests across two Linux jobs using timings from successful default-branch runs. Pull requests select affected tests from the import graph. Dependency, configuration and backend changes run the full suite.
+
+See [the lint policy](docs/lint-policy.md) for enabled rule categories and exclusions.
